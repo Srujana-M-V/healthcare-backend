@@ -49,7 +49,7 @@ healthcare-backend/
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Srujana-M-V/healthcare-backend.git
 cd healthcare-backend
 ```
 
@@ -170,7 +170,7 @@ http://127.0.0.1:8000/
 | GET | `/api/mappings/{patient_id}/` | Retrieve mappings for a patient |
 | DELETE | `/api/mappings/{id}/` | Remove a mapping |
 
-Note: The GET detail endpoint accepts a patient ID, whereas the DELETE detail endpoint accepts a mapping ID.
+**Note:** The GET detail endpoint accepts a patient ID, whereas the DELETE detail endpoint accepts a mapping ID.
 
 ## Authentication
 
@@ -196,6 +196,17 @@ POST `/api/auth/register/`
 ```json
 {
   "name": "Demo User",
+  "email": "demo@example.com",
+  "password": "ExamplePassword@123"
+}
+```
+
+### Login
+
+POST `/api/auth/login/`
+
+```json
+{
   "email": "demo@example.com",
   "password": "ExamplePassword@123"
 }
@@ -241,16 +252,26 @@ POST `/api/mappings/`
 
 Replace the patient and doctor IDs with the actual IDs returned by their creation endpoints.
 
+All sample credentials and records are intended for demonstration purposes only.
+
 ## Database Design
 
 The application uses four primary models:
 
-- User: Stores registered user information.
-- Patient: Stores patient details and ownership information.
-- Doctor: Stores doctor details and ownership information.
-- PatientDoctorMapping: Stores relationships between patients and doctors.
+- **User:** Stores registered user information.
+- **Patient:** Stores patient details and ownership information.
+- **Doctor:** Stores doctor details and ownership information.
+- **PatientDoctorMapping:** Stores relationships between patients and doctors.
 
 A database-level unique constraint prevents duplicate patient-doctor assignments.
+
+### Entity Relationships
+
+- One user can create multiple patients.
+- One user can create multiple doctors.
+- One patient can be assigned multiple doctors.
+- One doctor can be assigned to multiple patients.
+- PatientDoctorMapping manages the many-to-many relationship between patients and doctors.
 
 ## Security and Validation
 
@@ -266,11 +287,21 @@ A database-level unique constraint prevents duplicate patient-doctor assignments
 
 ## API Documentation
 
-Interactive API documentation is available at:
+Interactive API documentation is available after starting the development server:
 
-- Swagger UI: http://127.0.0.1:8000/api/docs/
-- ReDoc: http://127.0.0.1:8000/api/redoc/
-- OpenAPI Schema: http://127.0.0.1:8000/api/schema/
+| Documentation | URL |
+|---|---|
+| Swagger UI | http://127.0.0.1:8000/api/docs/ |
+| ReDoc | http://127.0.0.1:8000/api/redoc/ |
+| OpenAPI Schema | http://127.0.0.1:8000/api/schema/ |
+
+If port 8000 is already in use, start the server on an alternative port:
+
+```bash
+python manage.py runserver 8001
+```
+
+Update the documentation URLs accordingly.
 
 ## Testing
 
@@ -283,18 +314,36 @@ The APIs were manually tested using Swagger UI.
 | Doctor CRUD operations | Passed |
 | Patient-doctor mapping operations | Passed |
 | Unauthenticated request rejection | Passed |
-| Invalid phone number validation | Passed |
+| Invalid patient phone number validation | Passed |
+| Invalid doctor phone number validation | Passed |
 | Future date-of-birth validation | Passed |
 | Duplicate mapping prevention | Passed |
-| Cross-user patient access restriction | Passed |
-| Cross-user mapping access restriction | Passed |
-| Unauthorized doctor modification and deletion | Passed |
+| Patient data isolation | Passed |
+| Unauthorized patient retrieval | Passed |
+| Unauthorized patient modification | Passed |
+| Unauthorized patient deletion | Passed |
+| Mapping data isolation | Passed |
+| Unauthorized mapping retrieval | Passed |
+| Unauthorized mapping creation | Passed |
+| Unauthorized mapping deletion | Passed |
+| Unauthorized doctor modification | Passed |
+| Unauthorized doctor deletion | Passed |
 | Shared doctor list access | Passed |
 | Django system checks | Passed |
 | Database migration verification | Passed |
+
+### Project Verification Commands
+
+```bash
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py showmigrations
+```
 
 ## Author
 
 **Srujana M V**
 
-Developed as part of the WhatBytes Backend Developer Internship Assignment.
+GitHub: [Srujana-M-V](https://github.com/Srujana-M-V)
+
+Developed as part of the **WhatBytes Backend Developer Internship Assignment**.
