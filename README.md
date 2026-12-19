@@ -347,3 +347,14 @@ python manage.py showmigrations
 GitHub: [Srujana-M-V](https://github.com/Srujana-M-V)
 
 Developed as part of the **WhatBytes Backend Developer Internship Assignment**.
+## Live Deployment
+
+The Healthcare Management API is deployed on Vercel using Neon PostgreSQL.
+
+## Live Deployment
+
+- **Live API:** [Swagger Documentation](https://healthcare-backend-lac.vercel.app/api/docs/)
+- **Hosting Platform:** Vercel
+- **Cloud Database:** Neon PostgreSQL
+
+Explore and test the REST API endpoints directly using the interactive Swagger documentation without setting up the project locally.
