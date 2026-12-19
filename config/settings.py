@@ -3,6 +3,7 @@ from pathlib import Path
 import os
 from datetime import timedelta
 from dotenv import load_dotenv
+import dj_database_url
 
 
 # Base directory
@@ -17,7 +18,7 @@ load_dotenv(BASE_DIR / '.env')
 SECRET_KEY = os.getenv('SECRET_KEY')
 
 if not SECRET_KEY:
-    raise RuntimeError('SECRET_KEY is missing from .env')
+    raise RuntimeError('SECRET_KEY environment variable is missing')
 
 DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
@@ -94,7 +95,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 
-# PostgreSQL database configuration
+# Local PostgreSQL database configuration
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -105,6 +106,16 @@ DATABASES = {
         'PORT': os.getenv('DB_PORT', '5432'),
     }
 }
+
+
+# Neon cloud PostgreSQL configuration
+# Overrides the local database when DATABASE_URL is available
+if os.getenv('DATABASE_URL'):
+    DATABASES['default'] = dj_database_url.parse(
+        os.environ['DATABASE_URL'],
+        conn_max_age=0,
+        ssl_require=True,
+    )
 
 
 # Password validation
@@ -170,8 +181,8 @@ USE_TZ = True
 
 
 # Static files
-STATIC_URL = 'static/'
-
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Default primary key
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
